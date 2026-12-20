@@ -1,0 +1,102 @@
+{
+  "problem_id": "PC-001039",
+  "title": "Particle production at the four-dimensional scalar S-matrix bootstrap bound",
+  "result_type": "partial_rigorous",
+  "resolves_full_problem": false,
+  "claim_summary": "Extrapolation-free, spin-untruncated, flint.arb-certified all-v/all-even-J dual bound lambda <= 2.747521 < 2.75 with explicit inelasticity and linear-in-(2J+1) asymptotic cross-section stability penalty; certified threshold S-wave lower bound int_4^{11/2} Im f_0(s) ds >= 5*(lambda - 0.969885)_+ (>= 8.450578 at lambda=2.66); unconditional (t_MP=16) non-asymptotic even-spin Aks-screening certificates at s=64 for K=1..8 (Jmax=2..16) in M_{-3} and L^2_{-2} norms yielding conditional lambda <= 2.302375 at K=5 and lambda <= 1.208751 at K=8 (M=1, eps=0) and lambda < 2.661336 for all M <= 50.1431 (K=8, eps=0); and exact identical-boson even-spin Aks base B_even(s) = sqrt(chi(2*R(s)^2 - 1)).",
+  "hypotheses": [
+    "Single real Z_2-symmetric scalar boson of mass m=1 in 3+1D with no bound states",
+    "Crossing symmetry and fixed-t twice-subtracted dispersion relations for t in [-4, 0] with M(s,t) = o(|s|^2)",
+    "Partial-wave unitarity |S_J(s)| <= 1 for all s >= 4 and even J >= 0",
+    "For Theorem 3: elastic unitarity on (4, 16) in s- and t-channels, Mandelstam double-spectral representation in the elastic strip (4 < t < 16, s < s_max(t) = 4*(3t+4)^2/(t-4)^2, t_MP = 16), int_4^inf t1^{-3} |A_t(64+i0, t1)| dt1 < inf, and finite weighted remainder norm ||rho_rem(64,.)||_{M_{-3}} (or L^2_{-2})"
+  ],
+  "open_gap": "Does not unconditionally exclude a sequence of amplitudes approaching lambda_max^{el} ~ 2.661336 with unboundedly growing/oscillatory ||rho_rem(64,.)||_{M_{-3}} -> inf and/or small nonzero even-spin inelasticities P_{inel,2k}(64) > 0 evading finite-K certificates (since kappa_K grows exponentially with K).",
+  "verification": {
+    "script": "verify.py",
+    "certificate": "certificate.json",
+    "output_log": "check_output.txt",
+    "precision_bits": 192,
+    "rounding": "Decimal ROUND_FLOOR / ROUND_CEILING over python-flint arb ball enclosures",
+    "exit_code": 0,
+    "elapsed_sec": 452.2,
+    "status": "VERIFIED"
+  },
+  "key_numbers": {
+    "identity_checks": {
+      "bar_w0_closed_vs_2D_max_err": 1.9783242004506753e-41,
+      "T_box_sum_rule_rel_err": 2.1341082613777798e-20,
+      "froissart_gribov_max_rel_err": 6.115340587765907e-36,
+      "mandelstam_unitarity_max_rel_err": 1.5556137698947447e-17
+    },
+    "theorem1": {
+      "lambda_cert_hi": "2.747521",
+      "beats_lopez_mennessier_2p75": true,
+      "asymptotic_c_lin_lo": "4.056424",
+      "case2_max_J_checked": 150,
+      "case2_boxes_verified": 2485,
+      "case3_max_J3": 36,
+      "case3_boxes_verified": 770
+    },
+    "theorem2": {
+      "interval": ["4", "11/2"],
+      "gamma": "1/5",
+      "D2_cert_hi": "0.969885",
+      "int_imf0_at_lam2p66_lo": "8.450578",
+      "asymptotic_c_lin_lo": "4.222711",
+      "case2_max_J_checked": 130,
+      "case2_boxes_verified": 1702,
+      "case3_max_J3": 36,
+      "case3_boxes_verified": 651
+    },
+    "theorem3": {
+      "s": 64,
+      "s_interval": ["4", "11/2"],
+      "t_obj_interval": ["289/42", "16"],
+      "smax_at_16": "676/9",
+      "s_el_at_64": "256/15",
+      "sm_16_64_hi": "17.676823",
+      "B_all_48": ["3.827250", "3.827251"],
+      "B_even_48": ["2.669692", "2.669693"],
+      "B_all_64": ["3.721769", "3.721770"],
+      "B_even_64": ["2.612446", "2.612447"],
+      "K5_lam_ub_M1_eps0": "2.302375",
+      "K7_mu_M3_lo": "2.722896e-1",
+      "K7_lam_ub_M1_eps0": "1.353163",
+      "K7_lam_ub_M10_eps0": "2.181918",
+      "K7_M_crit_for_2p661336_lo": "1.94755e+1",
+      "K8_N_inf_lo": "1.00005437",
+      "K8_N_inf_hi": "1.00704438",
+      "K8_N_L2_lo": "0.00627150",
+      "K8_N_L2_hi": "0.00641269",
+      "K8_mu_M3_lo": "7.010550e-1",
+      "K8_mu_L2_lo": "1.100932e+2",
+      "K8_kappa_M3_hi": "4.039167e+10",
+      "K8_kappa_L2_hi": "6.440854e+12",
+      "K8_lam_ub_M1_eps0": "1.208751",
+      "K8_lam_ub_M10_eps0": "1.725245",
+      "K8_M3_lb_at_lam266_eps0": "5.006392e+1",
+      "K8_L2_lb_at_lam266_eps0": "7.862007e+3",
+      "K8_M_crit_for_2p661336_lo": "5.01431e+1"
+    }
+  },
+  "duplicate_check": {
+    "github_repo": "OpenRSI-Foundation/physics-commons",
+    "pc_1039_prior_issues": 0,
+    "pc_001039_prior_issues": 0,
+    "accepted_json_hits": 0,
+    "commons_contributions_json_hits": 0
+  },
+  "references_opened": [
+    "arXiv:1708.06765",
+    "arXiv:1810.12849",
+    "arXiv:2006.08221",
+    "arXiv:2103.11484",
+    "arXiv:2106.10257v2",
+    "arXiv:1710.07140",
+    "arXiv:2203.02421",
+    "arXiv:2210.01502",
+    "arXiv:2301.13219v2",
+    "arXiv:2601.22145v1",
+    "arXiv:2605.06613v1"
+  ]
+}
