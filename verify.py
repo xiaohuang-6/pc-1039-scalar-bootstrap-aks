@@ -28,9 +28,12 @@ truncation, using python-flint ball arithmetic and Decimal directed rounding):
        - same complete all-v, all-even-J positivity proof for w_0^(2) on [4, 12];
        - certifies lambda - (1/5) int_4^{11/2} Im f_0(s) ds <= D2_cert (ROUND_CEILING).
 
-  4. Theorem 3 (exact even-spin non-asymptotic Aks-screening certificates):
-       - proves [4, 11/2]^2 subset D(t, 64) for all t in [289/42, 16) and
-         certifies w_el(t) = 32 rho2(t)/(t-4) / sqrt(3072 - 4096/(t-4));
+  4. Theorem 3 (even-spin non-asymptotic Aks-screening certificates, t_MP = 16):
+       - defines physical Mandelstam support D(t, s) = {s_1, s_2 >= 4 : z >= eta_+}
+         (equivalently theta(s_1) + theta(s_2) <= theta(s)), proves
+         [4, 11/2]^2 subset D(t, 64) for all t in [289/42, 16) via
+         2 z(t, 11/2)^2 - 1 <= z(t, 64), verifies the (8, 64, 512, 5) branch
+         separation, and certifies w_el(t) = 32 rho2(t)/(t-4) / sqrt(3072 - 4096/(t-4));
        - verifies exact hypergeometric Q_{2k} series certificates H_K(t) for
          K = 1..8 (Jmax = 2..16): H_K(t) > 0 on ALL of [16/3, 16], certified
          upper bounds on N_K^(inf) = sup_{t >= 16} t^3 |H_K(t)| and
@@ -41,9 +44,13 @@ truncation, using python-flint ball arithmetic and Decimal directed rounding):
          remainder norm ||rho_rem(64,.)||_{M_{-3}} <= M, where
          rho_rem(64,.) = (d rho(64,.) - rho_el^(s)(64,.) dt)|_{[16, inf)}.
 
-  5. Exact Aks-screening base comparison:
-       - certifies R(s), B_all(s) = chi(2R-1), and B_even(s) = sqrt(chi(2R^2-1))
-         at s = 48 and s = 64 (unconditional t_MP = 16).
+  5. Exact Aks-screening base checks (Proposition 1, Mehler-Dirichlet / Abel proof):
+       - checks Q_2((u + u^{-1})/2)/u = (16/15)u^2 + (16/35)u^4 + (32/105)u^6 + ...
+         (non-monomial), confirming the monomial reduction is not exact;
+       - checks the Mehler-Dirichlet representation for Q_0, Q_2, Q_4, Q_6 in arb;
+       - certifies R(s; t_0), B_all(s; t_0) = chi(2R-1), and
+         B_even(s; t_0) = sqrt(chi(2R^2-1)) at (s=48, t_0=6), (s=64, t_0=16/3),
+         and the Theorem 3 strip endpoint (s=64, t_0=289/42).
 """
 from __future__ import annotations
 
@@ -1856,10 +1863,12 @@ def certify_all_v_all_J_positivity(label: str, a_frac: list[Fraction], a_arb: li
 
 
 def I_mandelstam_arb(tl_f: Fraction, th_f: Fraction, s_val: int, n_sub: int = 24) -> arb:
-    """Certified lower bound on I(t, s) for all t in [tl, th].
+    """Certified lower bound on I(t, s) for all t in [tl, th] over physical D(t, s) = {z >= eta_+}.
 
     Uses the exact 1-line inclusion/comparison bound:
       D(t, s) >= D(tl, s)  and  K_s(t; s, s1, s2) <= K_s(th; s, s1, s2)
+    where D(t, s) = {(s1, s2) in [4, inf)^2 : z(t, s) >= eta_+(z(t, s1), z(t, s2))}
+    (equivalently s1 in [4, s_m(t, s)] and 4 <= s2 <= s_2^-(t; s, s1)),
     so I(t, s) >= iint_{D(tl, s)} ds1 ds2 / sqrt(K_s(th; s, s1, s2)),
     whose inner s2-integral is evaluated in exact elementary arsinh form!
     """
@@ -1924,36 +1933,48 @@ def certify_theorem3(t3_cfg: dict, D2_hi: arb, gam_frac: Fraction,
     # Verify exact Karplus boundary s_max(16) = 4*(3*16+4)^2 / (16-4)^2 = 676/9 > 64
     smax16 = Fraction(4 * (3 * 16 + 4) ** 2, (16 - 4) ** 2)
     assert smax16 > s_val
-    # Verify exact t_min where K_s(t_min; 64, s_b, s_b) = 0, and exact inclusion [s_a, s_b]^2 subset D(t, 64)
+    # Verify exact t_min where 2*z(t_min, s_b)^2 - 1 == z(t_min, s_val), confirming [s_a, s_b]^2 subset physical D(t, 64) = {z >= eta_+}
     t_min_exact = Fraction(4) + Fraction(4 * s_val * sb_f * sb_f, s_val * (s_val - 4 * sb_f))
     assert t_min_exact == ta_f and t_el < ta_f < tb_f
+    z_tmin_s = Fraction(1) + Fraction(2 * s_val, 1) / (ta_f - 4)
+    z_tmin_sb = Fraction(1) + Fraction(2) * sb_f / (ta_f - 4)
+    assert 2 * z_tmin_sb * z_tmin_sb - 1 == z_tmin_s
     Ks_corner_check = (s_val ** 2 + 2 * sb_f ** 2 - 2 * (2 * s_val * sb_f + sb_f ** 2)
                        - 4 * s_val * sb_f ** 2 / (ta_f - 4))
     assert Ks_corner_check == 0
-    # Verify s_m(16, 64) < s_el(16) = 64/3 so A_s(s_i, t) converges and is >= 16*pi*Im f_0(s_i) on all of D(t, 64)
+    # Verify exact closed form s_m(t, 64) = (s-4)^2 / (s + 4 + 8s/(t-4) + 4*sqrt(s*(1+s/(t-4))*(1+4/(t-4)))),
+    # which is manifestly strictly increasing in t > 4, and s_m(16, 64) < s_el(16) = 64/3.
     z0_16 = arb(1) + arb(8) / arb(12)
     z_16 = arb(1) + arb(2 * s_val) / arb(12)
     zm_16 = (z_16 * z_16 + z0_16 * z0_16 - 1) / (z_16 * z0_16 + ((z_16 * z_16 - 1) * (z0_16 * z0_16 - 1)).sqrt())
     sm_16 = arb(6) * (zm_16 - 1)
+    sm_16_closed = (arb(s_val - 4) ** 2) / (
+        arb(s_val + 4) + arb(8 * s_val) / arb(12)
+        + 4 * (arb(s_val) * (1 + arb(s_val) / arb(12)) * (1 + arb(4) / arb(12))).sqrt()
+    )
+    assert abs(sm_16 - sm_16_closed).upper() < arb("1e-50")
     assert sm_16.upper() < arb(64) / arb(3)
     # Also verify t_el^(s)(64) = 16*64/60 = 256/15 > 16
     s_el_64 = Fraction(16 * s_val, s_val - 4)
     assert s_el_64 > 16
 
-    # Certify Aks-screening bases at s = 48 and s = 64
+    # Certify Aks-screening bases at (s=48, t_0=6), (s=64, t_0=16/3), and (s=64, t_0=289/42)
     def chi_a(x: arb) -> arb:
         return x + (x * x - 1).sqrt()
 
     bases = {}
-    for ss in [48, 64]:
-        tel_s = arb(4 * ss) / arb(ss - 16)
-        zel = 1 + 2 * tel_s / (ss - 4)
+    for key, ss, t0_a in [
+        ("48", 48, arb(4 * 48) / arb(48 - 16)),
+        ("64", 64, arb(4 * 64) / arb(64 - 16)),
+        ("64_strip_289_42", 64, arb_frac(ta_f)),
+    ]:
+        z0 = 1 + 2 * t0_a / (ss - 4)
         z16 = 1 + arb(32) / (ss - 4)
-        R = chi_a(z16) / chi_a(zel)
+        R = chi_a(z16) / chi_a(z0)
         B_all = chi_a(2 * R - 1)
         B_even = (chi_a(2 * R * R - 1)).sqrt()
-        bases[str(ss)] = {
-            "t_el": str(arb_lo_dec(tel_s, 6)),
+        bases[key] = {
+            "t_el": str(arb_lo_dec(t0_a, 6)),
             "R_lo": str(arb_lo_dec(R, 6)),
             "R_hi": str(arb_hi_dec(R, 6)),
             "B_all_lo": str(arb_lo_dec(B_all, 6)),
@@ -2250,11 +2271,82 @@ def run_identity_self_checks(a1_frac: list[Fraction], a1_arb: list[arb]) -> dict
         assert err < 1e-10
         mand_errs.append(err)
 
+    # 4. Exact non-monomial Q_2((u + u^{-1})/2)/u power-series check
+    def q_u_series_coeffs(J: int, max_deg: int) -> list[Fraction]:
+        M = max_deg + 2
+        def poly_mul(p: list[Fraction], q: list[Fraction]) -> list[Fraction]:
+            r = [Fraction(0)] * M
+            for i, pi in enumerate(p):
+                if pi == 0:
+                    continue
+                for j, qj in enumerate(q):
+                    if i + j < M:
+                        r[i + j] += pi * qj
+            return r
+        inv = [Fraction((-1) ** (k // 2)) if k % 2 == 0 else Fraction(0) for k in range(M)]
+        inv_x = [Fraction(0)] * M
+        for k in range(M - 1):
+            inv_x[k + 1] = 2 * inv[k]
+        z_p = poly_mul(inv_x, inv_x)
+        pref = [Fraction(0)] * M
+        pref[0] = Fraction((1 << J) * (math.factorial(J) ** 2), math.factorial(2 * J + 1))
+        for _ in range(J + 1):
+            pref = poly_mul(pref, inv_x)
+        a_p, b_p, c_p = Fraction(J + 1, 2), Fraction(J + 2, 2), Fraction(2 * J + 3, 2)
+        s_p, term_p, an_p = [Fraction(0)] * M, [Fraction(0)] * M, Fraction(1)
+        s_p[0] = term_p[0] = Fraction(1)
+        for n in range(1, max_deg + 2):
+            an_p = an_p * (a_p + n - 1) * (b_p + n - 1) / ((c_p + n - 1) * n)
+            term_p = poly_mul(term_p, z_p)
+            for i in range(M):
+                s_p[i] += an_p * term_p[i]
+        return poly_mul(pref, s_p)[1:]
+
+    q2_u = q_u_series_coeffs(2, 8)
+    assert q2_u[2] == Fraction(16, 15) and q2_u[4] == Fraction(16, 35) and q2_u[6] == Fraction(32, 105)
+
+    # 5. Mehler-Dirichlet integral check for Q_J(cosh theta) at s=64, t=16 (J = 0, 2, 4, 6)
+    # Using the exact singularity-free substitution exp(-phi) = exp(-theta)*(1 - v^2), v in (0, 1):
+    #   Q_J(cosh theta) = 2 exp(-(J+1)theta) int_0^1 (1 - v^2)^J / sqrt(1 - exp(-2 theta)(1 - v^2)) dv.
+    x_md = arb(1) + arb(32) / arb(60)
+    theta_md = x_md.acosh()
+    em_md = (-theta_md).exp()
+    em2_md = em_md * em_md
+    md_errs = []
+    for J in [0, 2, 4, 6]:
+        qm = arb(0)
+        for v, wv in zip(gn, gw):
+            omv2 = 1 - v * v
+            qm += wv * 2 * (em_md ** (J + 1)) * (omv2 ** J) / (1 - em2_md * omv2).sqrt()
+        qh = Q_even_arb(J, x_md)
+        err = float((abs(qm - qh) / qh).upper())
+        assert err < 1e-30, f"Mehler-Dirichlet mismatch at J={J}: {err}"
+        md_errs.append(err)
+
+    # 6. Physical Mandelstam support branch-separation check at (t=8, s=64, s1=512, s2=5)
+    t_ce, s_ce, s1_ce, s2_ce = Fraction(8), Fraction(64), Fraction(512), Fraction(5)
+    K_ce = (s_ce ** 2 + s1_ce ** 2 + s2_ce ** 2
+            - 2 * (s_ce * s1_ce + s_ce * s2_ce + s1_ce * s2_ce)
+            - 4 * s_ce * s1_ce * s2_ce / (t_ce - 4))
+    z_ce = arb_frac(1 + 2 * s_ce / (t_ce - 4))
+    z1_ce = arb_frac(1 + 2 * s1_ce / (t_ce - 4))
+    z2_ce = arb_frac(1 + 2 * s2_ce / (t_ce - 4))
+    rad_ce = ((z1_ce * z1_ce - 1) * (z2_ce * z2_ce - 1)).sqrt()
+    eta_m_ce = z1_ce * z2_ce - rad_ce
+    eta_p_ce = z1_ce * z2_ce + rad_ce
+    assert K_ce == 31129 and z_ce.upper() < eta_m_ce.lower() and eta_m_ce.upper() < eta_p_ce.lower()
+
     return {
         "bar_w0_closed_vs_2D_max_err": max(bar_w0_errs),
         "T_box_sum_rule_rel_err": sumrule_rel_err,
         "froissart_gribov_max_rel_err": max(fg_errs),
         "mandelstam_unitarity_max_rel_err": max(mand_errs),
+        "Q2_u_coeff_u2_exact": str(q2_u[2]),
+        "Q2_u_coeff_u4_exact": str(q2_u[4]),
+        "Q2_u_coeff_u6_exact": str(q2_u[6]),
+        "mehler_dirichlet_max_rel_err": max(md_errs),
+        "D_8_64_counterexample_Ks": int(K_ce),
+        "D_8_64_counterexample_z_lt_etam_lt_etap": True,
     }
 
 

@@ -3,12 +3,13 @@
   "title": "Particle production at the four-dimensional scalar S-matrix bootstrap bound",
   "result_type": "partial_rigorous",
   "resolves_full_problem": false,
-  "claim_summary": "Extrapolation-free, spin-untruncated, flint.arb-certified all-v/all-even-J dual bound lambda <= 2.747521 < 2.75 with explicit inelasticity and linear-in-(2J+1) asymptotic cross-section stability penalty; certified threshold S-wave lower bound int_4^{11/2} Im f_0(s) ds >= 5*(lambda - 0.969885)_+ (>= 8.450578 at lambda=2.66); unconditional (t_MP=16) non-asymptotic even-spin Aks-screening certificates at s=64 for K=1..8 (Jmax=2..16) in M_{-3} and L^2_{-2} norms yielding conditional lambda <= 2.302375 at K=5 and lambda <= 1.208751 at K=8 (M=1, eps=0) and lambda < 2.661336 for all M <= 50.1431 (K=8, eps=0); and exact identical-boson even-spin Aks base B_even(s) = sqrt(chi(2*R(s)^2 - 1)).",
+  "claim_summary": "Conditional on explicit Section 1 hypotheses: single-weight flint.arb-certified all-v/all-even-J dual bound lambda <= 2.747521 < 2.75 (no priority claim: weaker than Rodina-Tokareva-Xu arXiv:2610.12615v1 Eq. (31)/App. A5.3 Arb-certified 2.705955) with explicit inelasticity and linear-in-(2J+1) asymptotic cross-section stability penalty; certified threshold S-wave lower bound int_4^{11/2} Im f_0(s) ds >= 5*(lambda - 0.969885)_+ (>= 8.450578 at lambda=2.66); non-asymptotic even-spin Aks-screening certificates (t_MP=16, conditional on fixed-s Froissart-Gribov at s=64+i0 down to J=2 and Mandelstam elastic-strip hypotheses) at s=64 for K=1..8 (Jmax=2..16) in M_{-3} and L^2_{-2} norms using physical D(t,64)={z>=eta_+}, yielding conditional lambda <= 2.302375 at K=5 and lambda <= 1.208751 at K=8 (M=1, eps=0) and lambda < 2.661336 for all M <= 50.1431 (K=8, eps=0); and Proposition 1 proving the exact Legendre-Q_J screening bases B_even(s; t_0) = sqrt(chi(2*R(s; t_0)^2 - 1)) and B_all(s; t_0) = chi(2*R(s; t_0) - 1) in M_{-3} and L^2_{-2} via Mehler-Dirichlet representation, Abel inversion, and Chebyshev-Markov inequalities (correcting the non-exact monomial reduction since Q_2((u+u^-1)/2)/u has u^4 coeff 16/35).",
+  "priority_note": "No priority is claimed for the scalar upper bound lambda <= 2.747521; Rodina, Tokareva, and Xu, arXiv:2610.12615v1 (8 October 2026, DOI 10.48550/arXiv.2610.12615), Eq. (31) and Appendix A5.3 (Eq. (A5.22)), already certify the strictly stronger all-even-spin bound g_0^m <= 2.705955.",
   "hypotheses": [
     "Single real Z_2-symmetric scalar boson of mass m=1 in 3+1D with no bound states",
-    "Crossing symmetry and fixed-t twice-subtracted dispersion relations for t in [-4, 0] with M(s,t) = o(|s|^2)",
+    "Crossing symmetry and fixed-t twice-subtracted dispersion relations for all t in [-4, 4/3] (explicitly including t = 4/3) with M(s,t) = o(|s|^2) arc decay, integrable threshold behavior (gamma < 1), boundary-value regularity for the smeared Sokhotski-Plemelj relation on (4, 12] against w_0 in C^inf([4,12]) with w_0(4)=w_0(12)=0, and absolute convergence int_4^12 A_s(v,4) dv < inf and int_4^inf v^-3 |A_s(v,t)| dv < inf for t in {0, 4/3}",
     "Partial-wave unitarity |S_J(s)| <= 1 for all s >= 4 and even J >= 0",
-    "For Theorem 3: elastic unitarity on (4, 16) in s- and t-channels, Mandelstam double-spectral representation in the elastic strip (4 < t < 16, s < s_max(t) = 4*(3t+4)^2/(t-4)^2, t_MP = 16), int_4^inf t1^{-3} |A_t(64+i0, t1)| dt1 < inf, and finite weighted remainder norm ||rho_rem(64,.)||_{M_{-3}} (or L^2_{-2})"
+    "For Theorem 3: elastic unitarity on (4, 16) in s- and t-channels; fixed-s analyticity and twice-subtracted dispersion relation in t at s = 64 + i0 with M(64+i0, t) = o(|t|^2) contour decay, integrable threshold behavior (gamma < 1), boundary-value regularity for Froissart-Gribov down to J = 2, and explicit weighted integrability int_4^inf t1^{-3} |A_t(64+i0, t1)| dt1 < inf; Mandelstam double-spectral representation in the elastic strip (4 < t < 16, s < s_max(t) = 4*(3t+4)^2/(t-4)^2, t_MP = 16, physical support D = {z >= eta_+}); and finite weighted remainder norm ||rho_rem(64,.)||_{M_{-3}} (or L^2_{-2})"
   ],
   "open_gap": "Does not unconditionally exclude a sequence of amplitudes approaching lambda_max^{el} ~ 2.661336 with unboundedly growing/oscillatory ||rho_rem(64,.)||_{M_{-3}} -> inf and/or small nonzero even-spin inelasticities P_{inel,2k}(64) > 0 evading finite-K certificates (since kappa_K grows exponentially with K).",
   "verification": {
@@ -18,7 +19,7 @@
     "precision_bits": 192,
     "rounding": "Decimal ROUND_FLOOR / ROUND_CEILING over python-flint arb ball enclosures",
     "exit_code": 0,
-    "elapsed_sec": 452.2,
+    "elapsed_sec": 454.91,
     "status": "VERIFIED"
   },
   "key_numbers": {
@@ -26,7 +27,13 @@
       "bar_w0_closed_vs_2D_max_err": 1.9783242004506753e-41,
       "T_box_sum_rule_rel_err": 2.1341082613777798e-20,
       "froissart_gribov_max_rel_err": 6.115340587765907e-36,
-      "mandelstam_unitarity_max_rel_err": 1.5556137698947447e-17
+      "mandelstam_unitarity_max_rel_err": 1.5556137698947447e-17,
+      "Q2_u_coeff_u2_exact": "16/15",
+      "Q2_u_coeff_u4_exact": "16/35",
+      "Q2_u_coeff_u6_exact": "32/105",
+      "mehler_dirichlet_max_rel_err": 7.306426413083985e-36,
+      "D_8_64_counterexample_Ks": 31129,
+      "D_8_64_counterexample_z_lt_etam_lt_etap": true
     },
     "theorem1": {
       "lambda_cert_hi": "2.747521",
@@ -59,6 +66,9 @@
       "B_even_48": ["2.669692", "2.669693"],
       "B_all_64": ["3.721769", "3.721770"],
       "B_even_64": ["2.612446", "2.612447"],
+      "B_all_64_strip_289_42": ["3.236475", "3.236476"],
+      "B_even_64_strip_289_42": ["2.346573", "2.346574"],
+      "B_even_sq_64_strip_289_42": ["5.506405", "5.506406"],
       "K5_lam_ub_M1_eps0": "2.302375",
       "K7_mu_M3_lo": "2.722896e-1",
       "K7_lam_ub_M1_eps0": "1.353163",
@@ -97,6 +107,7 @@
     "arXiv:2210.01502",
     "arXiv:2301.13219v2",
     "arXiv:2601.22145v1",
-    "arXiv:2605.06613v1"
+    "arXiv:2605.06613v1",
+    "arXiv:2610.12615v1"
   ]
 }
