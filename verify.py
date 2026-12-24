@@ -74,40 +74,103 @@ EPS_SPLIT = Fraction(1, 4)
 V0_HIGH = 4000
 
 
+def _arf_floor_scaled(arf_val, dec_exp: int) -> int:
+    """Exact floor(arf_val * 10**(-dec_exp)) from exact dyadic man_exp()."""
+    m, e = arf_val.man_exp()
+    m, e = int(m), int(e)
+    if m == 0:
+        return 0
+    if e >= 0:
+        num = m << e
+        den = 1
+    else:
+        num = m
+        den = 1 << (-e)
+    if dec_exp <= 0:
+        num *= 10 ** (-dec_exp)
+    else:
+        den *= 10 ** dec_exp
+    return num // den
+
+
+def _arf_ceil_scaled(arf_val, dec_exp: int) -> int:
+    """Exact ceil(arf_val * 10**(-dec_exp)) from exact dyadic man_exp()."""
+    return -_arf_floor_scaled(-arf_val, dec_exp)
+
+
+def _arf_dec_exp(arf_val) -> int:
+    """Exact floor(log10(|arf_val|)) for nonzero arf_val."""
+    m, e = arf_val.man_exp()
+    m, e = abs(int(m)), int(e)
+    assert m > 0
+    if e >= 0:
+        num, den = m << e, 1
+    else:
+        num, den = m, 1 << (-e)
+    # Tight starting estimate from Decimal string of exact integer lengths
+    est = int(math.floor((num.bit_length() - den.bit_length()) * math.log10(2)))
+    if est >= 0:
+        lo_cmp = den * (10 ** est)
+        hi_cmp = num
+    else:
+        lo_cmp = den
+        hi_cmp = num * (10 ** (-est))
+    while hi_cmp < lo_cmp:
+        est -= 1
+        if est >= 0:
+            lo_cmp = den * (10 ** est)
+            hi_cmp = num
+        else:
+            lo_cmp = den
+            hi_cmp = num * (10 ** (-est))
+    while True:
+        nxt = est + 1
+        if nxt >= 0:
+            n_lo, n_hi = den * (10 ** nxt), num
+        else:
+            n_lo, n_hi = den, num * (10 ** (-nxt))
+        if n_hi >= n_lo:
+            est = nxt
+        else:
+            return est
+
+
 def arb_lo_dec(x: arb, places: int = 8) -> Decimal:
-    """Certified Decimal lower bound on x (rounded down)."""
-    lo = x.lower()
-    s = lo.str(30, radius=False)
+    """Certified Decimal lower bound on x via exact dyadic floor."""
+    k = _arf_floor_scaled(x.lower(), -places)
     q = Decimal(10) ** (-places)
-    return Decimal(s).quantize(q, rounding=ROUND_FLOOR)
+    return (Decimal(k) * q).quantize(q)
 
 
 def arb_hi_dec(x: arb, places: int = 8) -> Decimal:
-    """Certified Decimal upper bound on x (rounded up)."""
-    hi = x.upper()
-    s = hi.str(30, radius=False)
+    """Certified Decimal upper bound on x via exact dyadic ceiling."""
+    k = _arf_ceil_scaled(x.upper(), -places)
     q = Decimal(10) ** (-places)
-    return Decimal(s).quantize(q, rounding=ROUND_CEILING)
+    return (Decimal(k) * q).quantize(q)
 
 
 def arb_lo_sci(x: arb, sig: int = 7) -> str:
-    """Certified scientific-notation lower bound on x via Decimal ROUND_FLOOR (no float rounding)."""
-    d = Decimal(x.lower().str(40, radius=False))
-    if d == 0:
+    """Certified scientific-notation lower bound on x via exact dyadic floor."""
+    lo = x.lower()
+    m, _ = lo.man_exp()
+    if int(m) == 0:
         return "0"
-    exp = d.adjusted()
-    q = Decimal(f"1e{exp - (sig - 1)}")
-    return f"{d.quantize(q, rounding=ROUND_FLOOR):e}"
+    dec_exp = _arf_dec_exp(lo) - (sig - 1)
+    k = _arf_floor_scaled(lo, dec_exp)
+    d = Decimal(k) * (Decimal(10) ** dec_exp)
+    return f"{d:e}"
 
 
 def arb_hi_sci(x: arb, sig: int = 7) -> str:
-    """Certified scientific-notation upper bound on x via Decimal ROUND_CEILING (no float rounding)."""
-    d = Decimal(x.upper().str(40, radius=False))
-    if d == 0:
+    """Certified scientific-notation upper bound on x via exact dyadic ceiling."""
+    hi = x.upper()
+    m, _ = hi.man_exp()
+    if int(m) == 0:
         return "0"
-    exp = d.adjusted()
-    q = Decimal(f"1e{exp - (sig - 1)}")
-    return f"{d.quantize(q, rounding=ROUND_CEILING):e}"
+    dec_exp = _arf_dec_exp(hi) - (sig - 1)
+    k = _arf_ceil_scaled(hi, dec_exp)
+    d = Decimal(k) * (Decimal(10) ** dec_exp)
+    return f"{d:e}"
 
 
 def arb_interval(lo, hi) -> arb:

@@ -1,7 +1,7 @@
 {
   "status": "VERIFIED",
   "problem": "PC-001039",
-  "elapsed_sec": 454.91,
+  "elapsed_sec": 452.14,
   "identity_checks": {
     "bar_w0_closed_vs_2D_max_err": 1.9783242004506753e-41,
     "T_box_sum_rule_rel_err": 2.1341082613777798e-20,
@@ -202,7 +202,7 @@
         "mu_M3_lo": "2.252850e-2",
         "mu_L2_lo": "3.622474e+0",
         "kappa_M3_hi": "1.247669e+6",
-        "kappa_L2_hi": "2.025953e+8",
+        "kappa_L2_hi": "2.02595300e+8",
         "lam_ub_at_M1_eps0": "2.302375",
         "lam_ub_at_M10_eps0": "5.183587",
         "M3_lb_at_lam266_eps0": "1.608811e+0",
@@ -221,8 +221,8 @@
         "N_L2_hi": "0.00633920",
         "mu_M3_lo": "8.920186e-2",
         "mu_L2_lo": "1.412882e+1",
-        "kappa_M3_hi": "4.006265e+7",
-        "kappa_L2_hi": "6.420624e+9",
+        "kappa_M3_hi": "4.0062650e+7",
+        "kappa_L2_hi": "6.420624000e+9",
         "lam_ub_at_M1_eps0": "1.639527",
         "lam_ub_at_M10_eps0": "3.087481",
         "M3_lb_at_lam266_eps0": "6.370107e+0",
@@ -241,14 +241,14 @@
         "N_L2_hi": "0.00638426",
         "mu_M3_lo": "2.722896e-1",
         "mu_L2_lo": "4.288351e+1",
-        "kappa_M3_hi": "1.275404e+9",
-        "kappa_L2_hi": "2.036005e+11",
+        "kappa_M3_hi": "1.275404000e+9",
+        "kappa_L2_hi": "2.03600500000e+11",
         "lam_ub_at_M1_eps0": "1.353163",
         "lam_ub_at_M10_eps0": "2.181918",
         "M3_lb_at_lam266_eps0": "1.944482e+1",
         "L2_lb_at_lam266_eps0": "3.062408e+3",
         "M_crit_for_2p661336_lo": "1.94755e+1",
-        "max_abs_alpha_hi": "9.9999e+5"
+        "max_abs_alpha_hi": "9.99990e+5"
       },
       {
         "K": 8,
@@ -261,16 +261,16 @@
         "N_L2_hi": "0.00641269",
         "mu_M3_lo": "7.010550e-1",
         "mu_L2_lo": "1.100932e+2",
-        "kappa_M3_hi": "4.039167e+10",
-        "kappa_L2_hi": "6.440854e+12",
+        "kappa_M3_hi": "4.0391670000e+10",
+        "kappa_L2_hi": "6.440854000000e+12",
         "lam_ub_at_M1_eps0": "1.208751",
         "lam_ub_at_M10_eps0": "1.725245",
         "M3_lb_at_lam266_eps0": "5.006392e+1",
         "L2_lb_at_lam266_eps0": "7.862007e+3",
         "M_crit_for_2p661336_lo": "5.01431e+1",
-        "max_abs_alpha_hi": "3.0995e+7"
+        "max_abs_alpha_hi": "3.0995000e+7"
       }
     ]
   }
 }
-SUMMARY status=VERIFIED problem=PC-001039 lambda_cert_hi=2.747521 D2_cert_hi=0.969885 int_Imf0_4_5p5_at_2p66_lo=8.450578 K8_mu_M3_lo=7.010550e-1 K8_lam_ub_M1_eps0=1.208751 K8_M_crit_lo=5.01431e+1 B_even_64_lo=2.612446 elapsed_sec=454.91
+SUMMARY status=VERIFIED problem=PC-001039 lambda_cert_hi=2.747521 D2_cert_hi=0.969885 int_Imf0_4_5p5_at_2p66_lo=8.450578 K8_mu_M3_lo=7.010550e-1 K8_lam_ub_M1_eps0=1.208751 K8_M_crit_lo=5.01431e+1 B_even_64_lo=2.612446 elapsed_sec=452.14

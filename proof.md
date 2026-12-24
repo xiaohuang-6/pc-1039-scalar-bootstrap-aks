@@ -228,7 +228,7 @@ which is holomorphic at $y = 0$ for all $k \ge 1$ ($2k - 2 \ge 0$). For every $y
 
 ### Certified Table for Theorem 3 ($s = 64$, $t_{\mathrm{el}} = 16/3$, $t_{\mathrm{MP}} = 16$, $s$-interval $[4, 11/2]$, $t$-interval $[289/42, 16]$)
 
-All bounds below are copied verbatim from `check_output.txt` (`ROUND_FLOOR` for `_lo` / `_lb`, `ROUND_CEILING` for `_hi` / `_ub`):
+All bounds below match `check_output.txt` (`ROUND_FLOOR` for `_lo` / `_lb`, `ROUND_CEILING` for `_hi` / `_ub`; note table formatting uses LaTeX scientific notation):
 
 | $K$ | $J_{\max}$ | Pos. boxes | $\min_{[16/3,16]} H_K \ge$ | $N_K^{(\infty)} \in$ | $N_K^{(2)} \in$ | $\mu_K^{(M_{-3})} \ge$ | $\mu_K^{(L^2_{-2})} \ge$ | $\kappa_K^{(M_{-3})} \le$ | $\kappa_K^{(L^2_{-2})} \le$ | $\lambda_{\mathrm{ub}}(M{=}1,\varepsilon{=}0)$ | $\lambda_{\mathrm{ub}}(M{=}10,\varepsilon{=}0)$ | $M_{-3,\mathrm{lb}}(\lambda{=}2.66)$ | $L^2_{-2,\mathrm{lb}}(\lambda{=}2.66)$ | $M_{\mathrm{crit}}(2.661336) \ge$ |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -300,7 +300,7 @@ Certified `flint.arb` values from `verify.py`:
 | 64 | $16/3$ ($t_{\mathrm{el}}$) | $[1.497614,\, 1.497615]$ | $[3.721769,\, 3.721770]$ | $[2.612446,\, 2.612447]$ | $[6.824875,\, 6.824876]$ |
 | 64 | $289/42$ (Thm. 3 strip) | $[1.386363,\, 1.386364]$ | $[3.236475,\, 3.236476]$ | $[2.346573,\, 2.346574]$ | $[5.506405,\, 5.506406]$ |
 
-(Note the high-$R$ scaling $B_{\mathrm{even}} \sim 2R$ vs $B_{\mathrm{all}} \sim 4R$, half the high-$R$ base.) Our certified finite-$K$ ratios on $[289/42, 16]$ track the strip asymptote $B_{\mathrm{even}}(64; 289/42)^2 \in [5.506405, 5.506406]$: $\mu_8^{(M_{-3})} / \mu_7^{(M_{-3})} \approx 2.57$ (lower bound vs upper bound; raw optimization ratio $\approx 4.95$, approaching $5.5064$).
+(Note the high-$R$ scaling $B_{\mathrm{even}} \sim 2R$ vs $B_{\mathrm{all}} \sim 4R$, half the high-$R$ base.) Our finite-$K$ certificates on $[289/42, 16]$ track the strip asymptote $B_{\mathrm{even}}(64; 289/42)^2 \in [5.506405, 5.506406]$: note that the table quotient $\mu_{8,\mathrm{lo}}^{(M_{-3})} / \mu_{7,\mathrm{lo}}^{(M_{-3})} = 0.7010550 / 0.2722896 \approx 2.57$ divides two certified *lower* bounds (which is not a bound on the true ratio $\mu_8^{(M_{-3})} / \mu_7^{(M_{-3})}$, since adaptive subdivision yields looser lower bounds on $\mu_K^{(\mathrm{raw})}$ at different $K$). Direct 256-bit `flint.acb.integral` evaluation of the pinned `certificate.json` kernels gives $\mu_7^{(\mathrm{raw})} = 0.611493421085\ldots$ and $\mu_8^{(\mathrm{raw})} = 3.015409647384\ldots$ (matching the independent review enclosure $4.875 < \mu_8^{(\mathrm{raw})} / \mu_7^{(\mathrm{raw})} < 4.988$), with certified raw ratio $\mu_8^{(\mathrm{raw})} / \mu_7^{(\mathrm{raw})} \in [4.9312217, 4.9312218]$ and, combining with the certified $N_7^{(\infty)}, N_8^{(\infty)}$ intervals in the Theorem 3 table, normalized ratio $\mu_8^{(M_{-3})} / \mu_7^{(M_{-3})} \in [4.898566, 4.957930]$ (approaching $5.5064$).
 
 ---
 
